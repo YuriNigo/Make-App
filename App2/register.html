@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <title>App2 | 会員登録</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-card" aria-labelledby="app-title">
+      <div class="app-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="5" width="18" height="16" rx="3"></rect>
+          <path d="M3 10h18M8 3v4M16 3v4"></path>
+          <circle cx="8.5" cy="14.5" r="1.2" class="dot"></circle>
+          <circle cx="12" cy="14.5" r="1.2" class="dot"></circle>
+          <circle cx="15.5" cy="14.5" r="1.2" class="dot"></circle>
+        </svg>
+      </div>
+
+      <h1 id="app-title">App2</h1>
+      <p class="subtitle">アカウントを作成</p>
+
+      <form id="register-form" novalidate>
+        <div class="field">
+          <label for="name">名前</label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            placeholder="例：ゆうり"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="email">メールアドレス</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="password">パスワード</label>
+          <div class="password-wrap">
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              placeholder="8文字以上"
+              minlength="8"
+              required
+            >
+            <button
+              id="toggle-password"
+              class="toggle-password"
+              type="button"
+              aria-label="パスワードを表示"
+            >
+              表示
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="confirm-password">パスワード（確認）</label>
+          <input
+            id="confirm-password"
+            name="confirmPassword"
+            type="password"
+            autocomplete="new-password"
+            placeholder="もう一度入力"
+            minlength="8"
+            required
+          >
+        </div>
+
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+
+        <button class="submit-button" type="submit">会員登録する</button>
+      </form>
+
+      <p class="switch-page">
+        すでにアカウントを持っている場合は
+        <a href="index.html">ログイン</a>
+      </p>
+
+      <p class="note">登録した本人だけが、自分のカレンダーを開けます。</p>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>
