@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <title>App2 | カレンダー</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="calendar-page">
+    <header class="app-header">
+      <button
+        id="menu-button"
+        class="icon-button"
+        type="button"
+        aria-label="メニューを開く"
+        aria-controls="side-menu"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="header-title">
+        <h1>App2</h1>
+        <p>自分専用カレンダー</p>
+      </div>
+
+      <button id="today-button" class="today-button" type="button">
+        今日
+      </button>
+    </header>
+
+    <main class="calendar-main">
+      <section class="calendar-card" aria-labelledby="month-title">
+        <div class="month-controls">
+          <button
+            id="prev-month-button"
+            class="month-button"
+            type="button"
+            aria-label="前の月"
+          >
+            ‹
+          </button>
+
+          <h2 id="month-title">読み込み中</h2>
+
+          <button
+            id="next-month-button"
+            class="month-button"
+            type="button"
+            aria-label="次の月"
+          >
+            ›
+          </button>
+        </div>
+
+        <div class="weekday-row" aria-hidden="true">
+          <span class="sunday">日</span>
+          <span>月</span>
+          <span>火</span>
+          <span>水</span>
+          <span>木</span>
+          <span>金</span>
+          <span class="saturday">土</span>
+        </div>
+
+        <div id="calendar-grid" class="calendar-grid"></div>
+      </section>
+
+      <section class="events-card" aria-labelledby="selected-date-title">
+        <div class="events-header">
+          <h2 id="selected-date-title">今日の予定</h2>
+          <button id="add-event-button" class="add-event-button" type="button">
+            ＋ 予定を追加
+          </button>
+        </div>
+
+        <p id="calendar-message" class="calendar-message" aria-live="polite"></p>
+
+        <ul id="event-list" class="event-list"></ul>
+        <p id="empty-events" class="empty-events">
+          この日の予定はまだないよ。
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <div id="menu-overlay" class="menu-overlay hidden"></div>
+
+  <aside id="side-menu" class="side-menu" aria-label="メニュー">
+    <div class="side-menu-header">
+      <div>
+        <p id="user-name" class="user-name">ログイン中</p>
+        <p id="user-email" class="user-email"></p>
+      </div>
+
+      <button
+        id="close-menu-button"
+        class="close-menu-button"
+        type="button"
+        aria-label="メニューを閉じる"
+      >
+        ×
+      </button>
+    </div>
+
+    <nav class="side-menu-nav">
+      <button id="settings-button" class="menu-item" type="button">
+        設定
+      </button>
+      <button id="logout-button" class="menu-item" type="button">
+        ログアウト
+      </button>
+    </nav>
+
+    <div class="danger-zone">
+      <p>アカウントを消すと、予定もすべて消えます。</p>
+      <button id="delete-account-button" class="delete-account-button" type="button">
+        アカウント削除
+      </button>
+    </div>
+  </aside>
+
+  <dialog id="delete-dialog" class="delete-dialog">
+    <h2>本当に削除しますか？</h2>
+    <p>
+      アカウントと、保存されている予定がすべて消えます。
+      この操作は元に戻せません。
+    </p>
+    <p id="delete-message" class="delete-message" aria-live="polite"></p>
+
+    <div class="dialog-buttons">
+      <button id="cancel-delete-button" class="cancel-button" type="button">
+        キャンセル
+      </button>
+      <button id="confirm-delete-button" class="confirm-delete-button" type="button">
+        削除する
+      </button>
+    </div>
+  </dialog>
+
+  <script src="calendar.js"></script>
+</body>
+</html>
